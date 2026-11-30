@@ -204,3 +204,4 @@ The application will open in your local browser.
 ---
 
 *This project was developed as an academic NLP and multilingual machine learning project.*
+https://indic-stance-detection-pszqqupkxt4ycuh4ngwqql.streamlit.app/
