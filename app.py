@@ -10,6 +10,10 @@ st.set_page_config(
     layout="centered"
 )
 
+# DEPLOYMENT VERIFICATION
+DEPLOYMENT_VERSION = "a7ef99e"
+st.sidebar.caption(f"Deployment Version: {DEPLOYMENT_VERSION}")
+
 MODEL_ID = "riyabhati1222/indic-stance-xlm-roberta"
 
 LABELS = {
