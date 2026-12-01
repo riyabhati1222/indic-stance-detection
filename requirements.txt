@@ -5,3 +5,4 @@ transformers
 safetensors
 huggingface_hub
 sentencepiece
+pandas
