@@ -1,152 +1,109 @@
 # 🌍 IndicStance AI – Multilingual Climate Stance Detection
 
-An AI-powered Natural Language Processing (NLP) application that classifies comments related to climate change and global warming into three stance categories: **FAVOR, AGAINST, and NONE**.
+## 📌 Project Overview
 
-The project uses a fine-tuned **XLM-RoBERTa (Cross-lingual Language Model – RoBERTa)** transformer model and provides a web-based interface built using Streamlit.
+IndicStance AI is a multilingual Natural Language Processing (NLP) project that identifies people's opinions about climate change and global warming.
 
-## 🚀 Live Demo
+It classifies text comments into three categories:
 
-**Hugging Face Model:**  
-https://huggingface.co/riyabhati1222/indic-stance-xlm-roberta
+- **FAVOR:** Supports the view that climate change is a serious concern.
+- **AGAINST:** Opposes or disagrees with the view.
+- **NONE:** Neutral, unrelated, or no clear stance.
 
-**Streamlit Application:**  
-[Add your public Streamlit URL here]
+The system supports three languages:
+- English 🇬🇧
+- Hindi 🇮🇳
+- Bengali 🇧🇩
 
-## 📌 Project Objective
+## 🎯 Project Objective
 
-The objective of this project is to identify people's opinions and attitudes toward the statement:
+The main objective is to develop a multilingual stance detection system that can understand climate-related comments in English, Hindi, and Bengali and automatically classify their opinions.
 
-> "Climate change and global warming is a serious concern."
+## 🤖 Model Architecture
 
-The system classifies text comments into three categories:
+- **Model:** XLM-RoBERTa-base
+- **Model Type:** Transformer-based multilingual language model
+- **Task:** Text Classification
+- **Number of Classes:** 3
+- **Version:** V2
 
-| Class | Description |
-|---|---|
-| FAVOR | Supports the idea that climate change is a serious concern. |
-| AGAINST | Opposes or denies that climate change is a serious concern. |
-| NONE | Expresses no clear stance or is unrelated to the claim. |
+XLM-RoBERTa was selected because it supports multiple languages and is suitable for multilingual NLP tasks.
 
-## 🧠 Model Architecture
+## 📊 V2 – Final Evaluation Results
 
-This project uses **XLM-RoBERTa-base**, a multilingual transformer model.
+The following are the reported evaluation results for V2:
 
-- Pretrained model: `FacebookAI/xlm-roberta-base`
-- Fine-tuning framework: Hugging Face Transformers
-- Number of output classes: 3
-- Maximum token length: 128
-- Training epochs: 5
-- Learning rate: 2e-5
-- Batch size: 8
-- Loss function: Weighted Cross Entropy Loss
+| Language | Accuracy | Macro-F1 |
+|---|---:|---:|
+| English | 80.47% | 0.5891 |
+| Bengali | 85.62% | 0.8560 |
+| Hindi | 70.94% | 0.7102 |
 
-Class weights were applied to help address the imbalance in the English training dataset.
+### Performance Analysis
 
-## 📊 Dataset
+- **English:** Good overall accuracy, but AGAINST detection needs improvement.
+- **Bengali:** Strong reported performance with a macro-F1 score of 0.8560.
+- **Hindi:** Good reported performance with a macro-F1 score of 0.7102.
 
-The model was trained using English climate-related stance data derived from the SemEval-2016 Task 6 dataset.
+### English Class-wise F1 Scores
 
-The filtered English dataset contained **445 comments**.
-
-| Dataset split | Number of comments |
+| Class | F1 Score |
 |---|---:|
-| Training | 356 |
-| Validation | 89 |
-| Total | 445 |
+| FAVOR | 0.8794 |
+| NONE | 0.6774 |
+| AGAINST | 0.2105 |
 
-### English training label distribution
+**Observation:** The model performs less effectively when identifying AGAINST comments in English. This indicates an area for future improvement.
 
-| Label | Comments |
-|---|---:|
-| AGAINST | 65 |
-| FAVOR | 212 |
-| NONE | 168 |
+## ⚙️ Technologies Used
 
-Hindi and Bengali comments were also used for language-wise prediction experiments.
+- Python
+- Google Colab
+- PyTorch
+- Hugging Face Transformers
+- XLM-RoBERTa
+- Pandas
+- Scikit-learn
+- Streamlit
+- Git and GitHub
 
-The Bengali evaluation dataset contained 100 labelled comments:
-- FAVOR: 50
-- AGAINST: 30
-- NONE: 20
+## 🔄 Project Workflow
 
-The Hindi prediction dataset contained 235 comments without ground-truth labels.
+1. Collected and prepared climate-related text datasets.
+2. Cleaned and preprocessed the text data.
+3. Assigned three stance labels: FAVOR, AGAINST, and NONE.
+4. Selected the XLM-RoBERTa-base multilingual model.
+5. Fine-tuned the model for climate stance classification.
+6. Evaluated the model on English, Hindi, and Bengali datasets.
+7. Saved and uploaded the trained V2 model to Hugging Face.
+8. Developed a Streamlit web application.
+9. Deployed the application for online predictions.
 
-## 📈 Model Evaluation
+## 🌐 Live Application
 
-### English validation results
+Try the deployed application:
 
-| Metric | Score |
-|---|---:|
-| Accuracy | 75% |
-| Precision (Macro) | 0.68 |
-| Recall (Macro) | 0.69 |
-| Macro F1-score | 0.69 |
+[IndicStance AI – Streamlit App](https://indic-stance-detection-pszqqupkxt4ycuh4ngwqql.streamlit.app/)
 
-### Bengali evaluation results
+## 🤗 Hugging Face Model
 
-| Metric | Score |
-|---|---:|
-| Accuracy | 40% |
-| Precision (Macro) | 0.27 |
-| Recall (Macro) | 0.38 |
-| Macro F1-score | 0.29 |
+The trained model is hosted on Hugging Face:
 
-**Hindi evaluation:** Formal accuracy and F1-score have not been calculated because the Hindi dataset does not contain ground-truth labels.
+[IndicStance AI – XLM-RoBERTa Model](https://huggingface.co/riyabhati1222/indic-stance-xlm-roberta)
 
-### Observations
+## 💻 GitHub Repository
 
-- The model performed better on English validation data.
-- Bengali classification performance was limited.
-- The model struggled to identify neutral Bengali comments.
-- Hindi predictions require further validation using a labelled Hindi test dataset.
+[View Source Code on GitHub](https://github.com/riyabhati1222/indic-stance-detection)
 
-These results highlight the challenges of cross-lingual stance detection when training data is primarily available in one language.
-
-## 🖥️ Application Features
-
-- Hindi and Bengali language selection.
-- Text input for climate-related comments.
-- Automated stance prediction.
-- Prediction confidence score.
-- Probability distribution for all three classes.
-- Interactive Streamlit interface.
-- Public web deployment.
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Google Colab | Model training and experimentation |
-| Pandas | Dataset processing |
-| NumPy | Numerical operations |
-| PyTorch | Deep learning |
-| Hugging Face Transformers | XLM-RoBERTa model |
-| Scikit-learn | Model evaluation |
-| Streamlit | Web application |
-| Hugging Face Hub | Model hosting |
-| GitHub | Source code management |
-
-## 📁 Project Structure
-
-```text
-indic-stance-detection/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-│
-└── Model hosted separately on Hugging Face
-```
-
-## ⚙️ Installation and Local Execution
+## 🚀 Run Locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/indic-stance-detection.git
+git clone https://github.com/riyabhati1222/indic-stance-detection.git
 ```
 
-### 2. Open the project directory
+### 2. Navigate to the project folder
 
 ```bash
 cd indic-stance-detection
@@ -158,50 +115,48 @@ cd indic-stance-detection
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 4. Run the Streamlit application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your local browser.
+## ✨ Key Features
 
-## 🔗 Important Links
-
-- **Hugging Face Model:** https://huggingface.co/riyabhati1222/indic-stance-xlm-roberta
-- **Streamlit Community Cloud:** https://share.streamlit.io/
-- **Hugging Face:** https://huggingface.co/
-- **GitHub:** https://github.com/
+- Multilingual climate stance detection.
+- Supports English, Hindi, and Bengali text input.
+- Three-class classification: FAVOR, AGAINST, and NONE.
+- Displays prediction confidence scores.
+- Shows class-wise prediction probabilities.
+- Web-based interface using Streamlit.
+- Trained model hosted on Hugging Face.
 
 ## ⚠️ Limitations
 
-- The model was primarily trained on English data.
-- Hindi and Bengali cross-lingual predictions may be inaccurate.
-- Bengali evaluation performance is currently limited.
-- Hindi predictions have not been evaluated against labelled ground-truth data.
-- Prediction confidence represents model probability, not guaranteed correctness.
-- The model is designed for climate-related stance detection, not general sentiment analysis.
+- Performance varies across languages and stance categories.
+- English AGAINST detection requires further improvement.
+- Confidence scores represent model probabilities, not guaranteed correctness.
+- Further testing is required to verify dataset quality, remove possible duplicates, and rule out train-test data leakage.
+- Results depend on the quality and representativeness of the evaluation datasets.
 
 ## 🔮 Future Improvements
 
-- Expand the labelled Hindi and Bengali training datasets.
-- Fine-tune the model using high-quality Indic-language examples.
-- Improve neutral stance detection.
-- Evaluate performance using independent language-specific test datasets.
-- Experiment with multilingual transformer architectures.
-- Improve inference speed and deployment efficiency.
+- Improve English AGAINST classification.
+- Increase the size and diversity of multilingual training data.
+- Perform additional data leakage and duplicate checks.
+- Improve generalization across languages.
+- Experiment with additional multilingual transformer models.
+- Improve prediction reliability through further evaluation.
 
 ## 👩‍💻 Project Information
 
-**Project Title:** Detecting Stance in Media on Global Warming for Indic Languages
-
-**Model:** XLM-RoBERTa-base
-
-**Application:** IndicStance AI
-
-**Deployment:** Streamlit Community Cloud
+**Project Name:** IndicStance AI – Multilingual Climate Stance Detection  
+**Model Version:** V2  
+**Domain:** Natural Language Processing (NLP), Machine Learning, Multilingual AI  
+**Languages:** English, Hindi, Bengali  
+**Classification:** FAVOR, AGAINST, NONE
 
 ---
 
-*This project was developed as an academic NLP and multilingual machine learning project.*
+*IndicStance AI aims to make climate opinion analysis more accessible across multiple languages using multilingual Natural Language Processing.*
 https://indic-stance-detection-pszqqupkxt4ycuh4ngwqql.streamlit.app/
